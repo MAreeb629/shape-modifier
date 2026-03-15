@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Make changes to the rectangle</title>
+    <style>
+      h2 {
+        text-align: center;
+      }
+      .rectangle {
+        border: 1px solid black;
+        width: 200px;
+        height: 200px;
+        margin: auto;
+      }
+      .buttons {
+        padding: 20px;
+        width: 200px;
+        margin: auto;
+        text-align: center;
+      }
+      .hexagon {
+
+width: 150px;
+
+height: 130px; /* width * sqrt(3) / 2 */
+clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+
+background: #3cb371; /* A nice shade of green */
+border: 2px solid black;
+border-radius: 0%;
+
+}
+    </style>
+  </head>
+
+  <body>
+    <h2>Make changes to the rectangle</h2>
+
+    <div class="rectangle" id="hexagon"></div>
+
+    <div class="buttons">
+      <button onclick="changeToCircle()">Make circle</button>
+      <button onclick="hideRect()">Hide</button>
+      <button onclick="showRect()">Show</button>
+      <button onclick="changeTohexagon()">Make hexagon</button>
+    </div>
+
+    <script>
+      let div = document.querySelector(".rectangle");
+
+      function changeToCircle() {
+        div.style.borderRadius = "50%";
+      }
+     function changeTohexagon() {
+        div.style.borderRadius="0%";
+       var hexagon=document.getElementById("hexagon");
+       hexagon.className="hexagon";
+      }
+
+      function hideRect() {
+        div.style.display = "none";
+      }
+
+      function showRect() {
+        div.style.display = "block";
+      }
+
+      div.onmouseenter = function () {
+        div.style.background = "red";
+      };
+
+      div.onmouseleave = function () {
+        div.style.background = "transparent";
+      };
+    </script>
+  </body>
+</html>
